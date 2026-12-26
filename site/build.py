@@ -35,7 +35,7 @@ NAME = "Overshoulder"
 TAGLINE = "Your agent works in its window. Your desk stays yours."
 # Copied as they are. site.css is copied under a name with its hash, so it can be cached for a year.
 ASSETS = ("mark.svg", "icon-32.png", "icon-256.png", "wordmark.png", "social-preview.png", "tutorial.mp4",
-          "tutorial-poster.jpg")
+          "tutorial-poster.jpg", "demo.mp4", "demo-poster.jpg")
 TUTORIAL_STEPS = ("Clear", "Four", "Eight", "Decimal separator", "Five", "Zero", "Multiply by", "One", "Five",
                   "Percent", "Equals")
 
@@ -286,17 +286,16 @@ def home(index: dict, apps: dict[str, list[dict]], css: str) -> str:
     body = f"""<div class="hero"><div class="wrap">
 <div class="hero-text">
 <h1>{TAGLINE}</h1>
-<p class="lede">{NAME} is an open-source MCP server for Windows. An AI agent takes one app window, sees its controls,
-and clicks and types inside it in the background while you keep your own mouse and keyboard. It can record what it
-did as a tutorial with numbered steps.</p>
-<pre class="install"><code>git clone {SOURCE}</code></pre>
+<p class="lede">{NAME} is an open-source MCP server for Windows. Up to four AI agents work in your apps, each in a
+window of its own. They click and type there in the background while you keep your own mouse and keyboard.</p>
+<pre class="install"><code>pip install overshoulder</code></pre>
 <p class="actions"><a class="btn" href="#profiles">Find app profiles</a><a class="btn ghost" href="{SOURCE}">Source on GitHub</a></p>
 </div>
 <figure class="demo">
-<video src="/tutorial.mp4" poster="/tutorial-poster.jpg" width="406" height="738" autoplay muted loop playsinline controls
- aria-label="A tutorial {NAME} recorded: an agent works out a 15% tip on 48.50 in Calculator"></video>
-<figcaption>A tutorial {NAME} recorded while an agent worked out a 15% tip on 48.50 in Calculator.
-<details><summary>The steps</summary><ol>{steps}</ol></details></figcaption>
+<video src="/demo.mp4" poster="/demo-poster.jpg" width="1080" height="748" autoplay muted loop playsinline controls
+ aria-label="A person types a letter while two agents fill in forms in their own windows. One agent marks three controls on the screen. The person takes a window over and hands it back."></video>
+<figcaption>Recorded in one take. The letter, the mouse and the agents' steps are scripted, and everything the agents do
+goes through {NAME}.</figcaption>
 </figure>
 </div></div>
 <main id="main"><div class="wrap">
@@ -309,13 +308,24 @@ starts with what earlier agents learned. A profile is information: it never lets
 <p class="small">To use one, download it and open the file. {NAME} shows everything in it and adds nothing until you
 say yes.</p>
 </section>
+<section id="tutorials" aria-labelledby="tutorials-h">
+<h2 id="tutorials-h">Tutorials your agents record</h2>
+<div class="beside">
+<div>
+<p>An agent can record its work in a window as a video with a pointer, numbered steps and captions, plus a picture of
+each step.</p>
+<p>An agent made this one while it worked out a 15% tip on 48.50 in Calculator.</p>
+<details><summary>The steps</summary><ol>{steps}</ol></details>
+</div>
+<video src="/tutorial.mp4" poster="/tutorial-poster.jpg" width="406" height="738" muted loop playsinline controls preload="none"
+ aria-label="A tutorial {NAME} recorded: an agent works out a 15% tip on 48.50 in Calculator"></video>
+</div>
+</section>
 <section id="install" aria-labelledby="install-h">
 <h2 id="install-h">Install</h2>
 <p>{NAME} runs on Windows 10 and 11. It needs Python 3.11 or later, and ffmpeg for recording.</p>
-<pre class="code"><code>git clone {SOURCE}
-cd overshoulder
-python -m venv .venv
-.venv\\Scripts\\pip install -e .</code></pre>
+<pre class="code"><code>python -m venv $env:LOCALAPPDATA\\Programs\\Overshoulder
+&amp; $env:LOCALAPPDATA\\Programs\\Overshoulder\\Scripts\\pip install overshoulder</code></pre>
 <p>Then start it and connect an agent; the <a href="{SOURCE}#quick-start">quick start</a> covers both. Any agent that
 speaks MCP can use it.</p>
 </section>
