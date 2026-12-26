@@ -2,6 +2,10 @@ name: check
 
 # Runs the workflow from main, never from the pull request, so a pull request can't change what checks
 # it. Its files are checked out as data and never run: the checker is a pinned Overshoulder release.
+#
+# GitHub blocks pull_request_target in public repositories unless the owner allows it. The policy
+# "Profile check" (Settings, Actions, Policies) allows it for this file only. Without that policy this
+# check ends with "Startup failure" and no pull request can be merged.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
@@ -27,6 +31,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr
           persist-credentials: false
+          # Needed for pull requests from forks. Keep it only while no step here runs a file from pr/.
+          allow-unsafe-pr-checkout: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
